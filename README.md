@@ -137,6 +137,18 @@ azram config
 azram config --graphics
 ```
 
+## Linux launcher
+
+Use the Linux wrapper from the checkout:
+
+```sh
+chmod +x run-gta6.sh scripts/run-gta6-linux.sh scripts/measure-linux.sh
+./run-gta6.sh \
+  --game-dir '/path/to/game' \
+  --proton '/path/to/Proton 11.0' \
+  --compiler '/path/to/d3dcompiler_47.dll'
+```
+
 ## Linux launcher script
 
 The Linux script provides Flatpak Steam access, audio socket checks, dedicated Proton state, and Vulkan DLL overrides:
@@ -258,3 +270,15 @@ cargo clippy --workspace --all-targets --locked --target x86_64-unknown-linux-gn
 Azram is licensed under GPL-3.0-or-later. See [LICENSE](LICENSE).
 
 Grand Theft Auto and related names are trademarks of their respective owners. Azram is not affiliated with or endorsed by those owners.
+
+## Windows-only legacy tools
+
+The following tools remain available for Windows users and Windows-specific measurements:
+
+- `run-gta6.ps1`
+- `start-measure.cmd`
+- `scripts/measure-gta6.ps1`
+- `scripts/measure-run.ps1`
+- `scripts/shot-run.ps1`
+
+Linux replacements are `run-gta6.sh`, `scripts/run-gta6-linux.sh`, and `scripts/measure-linux.sh`. Linux release packages do not contain `.ps1` or `.cmd` launcher scripts.

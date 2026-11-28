@@ -21,6 +21,10 @@ Options:
   --state-dir DIR      Prefix, cache and saves (default: ~/.local/share/azram/proton)
   --read-only-dir DIR  Also expose a symlink target inside Steam Flatpak (repeatable)
   --bind-only          Bind imports without starting the title
+  --warm-up            Warm shaders before starting
+  --diagnostics        Enable frame log and card meter diagnostics
+  --profile NAME       AZRAM_PROFILE value for this run
+  --report DIR         Copy selected output figures to a report directory
   --help               Show this help
 
 The launcher requires Flatpak Steam and a working PulseAudio-compatible socket.
@@ -66,6 +70,10 @@ vkd3d_dir=''
 state_dir="${XDG_DATA_HOME:-$HOME/.local/share}/azram/proton"
 read_only_dirs=()
 bind_only=false
+warm_up=false
+diagnostics=false
+profile=''
+report_dir=''
 
 while (($#)); do
     case "$1" in
@@ -84,6 +92,10 @@ while (($#)); do
             shift 2
             ;;
         --bind-only) bind_only=true; shift ;;
+        --warm-up) warm_up=true; shift ;;
+        --diagnostics) diagnostics=true; shift ;;
+        --profile) profile=$2; shift 2 ;;
+        --report) report_dir=$2; shift 2 ;;
         --help|-h) usage; exit 0 ;;
         *) fail "unknown option: $1 (see --help)" ;;
     esac
@@ -217,6 +229,21 @@ for spec in "$dxgi:dxgi.dll" "$d3d12:d3d12.dll" \
 done
 
 run_args=(run)
+if [[ "$warm_up" == true ]]; then
+    flatpak run "${flatpak_args[@]}" \
+        "${config_args[@]}" \
+        --env='WINEDLLOVERRIDES=winemenubuilder.exe=d;dxgi,d3d12,d3d12core,d3dcompiler_47=n' \
+        "--env=AZRAM_GAME_DIR=Z:$game_dir" \
+        "--env=AZRAM_CACHE_DIR=Z:$state_dir/cache" \
+        "--env=AZRAM_DATA_DIR=Z:$state_dir/data" \
+        --command="$wine" com.valvesoftware.Steam "$exe" translate --warm all
+fi
+if [[ "$diagnostics" == true ]]; then
+    flatpak_args+=(--env=AZRAM_FRAME_LOG=1 --env=AZRAM_CARD_METER=1)
+fi
+if [[ -n "$profile" ]]; then
+    flatpak_args+=("--env=AZRAM_PROFILE=$profile")
+fi
 if ! "$bind_only"; then
     run_args+=(--execute)
 fi
