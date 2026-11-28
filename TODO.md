@@ -10,7 +10,7 @@ The goal: a console-like experience on PC. The game starts straight into play, h
   you start. Search the open pull requests for the ID first. If someone already has it, pick another one.
 - **The pull request that finishes an item deletes that item's row.** Don't edit other rows in it.
 - **New item:** add a row at the end of its section with the next free ID. Never renumber.
-- **Needs:** `game` means your own copy of the game, `GPU` a real Direct3D 12 card, `-` nothing beyond Rust.
+- **Needs:** `game` means a compatible Xbox Series build supplied by the user, `GPU` a real Direct3D 12 card, `-` nothing beyond Rust.
 - **Numbers** come from [docs/notes/](docs/notes/) and [docs/fork-notes.md](docs/fork-notes.md) unless a row says otherwise, and most were measured
   on one RTX 4070. Measure on your machine before and after a change, and put both figures in the pull request.
   Post figures, never log files: logs can quote game data (see [docs/asset-policy.md](docs/asset-policy.md)).

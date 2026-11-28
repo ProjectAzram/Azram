@@ -5,9 +5,10 @@ the rule that matters most, and [docs/architecture.md](docs/architecture.md) how
 
 ## What this is
 
-Azram Legacy runs the Xbox Series build of Grand Theft Auto VI natively on Windows, from the user's own copy. The
-game's x86-64 code runs unchanged inside our process; we supply the console platform under it: the loader, the
-runtime services, a Direct3D 12 back end and a shader recompiler (console GPU code to DXIL, on first use, cached).
+Azram Legacy runs a compatible Xbox Series build of Grand Theft Auto VI supplied by the user. Azram never
+acquires, sells, downloads, or distributes a game build. The game's x86-64 code runs unchanged inside our
+process; we supply the console platform under it: the loader, the runtime services, a Direct3D 12 back end
+and a shader recompiler (console GPU code to DXIL, on first use, cached).
 
 The goal is a console-like experience on PC: straight into play, a steady 30 fps (33 ms a frame) or better, the
 console's picture, no stutter, no crashes.

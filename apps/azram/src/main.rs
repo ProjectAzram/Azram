@@ -332,7 +332,7 @@ fn default_exe() -> Result<PathBuf> {
 /// Asks for the game folder until one with a MicrosoftGame.config is given,
 /// then saves it.
 fn ask_game_dir() -> Result<PathBuf> {
-    println!("No game folder is set. Enter the folder of your copy of the game");
+    println!("No game folder is set. Enter the folder containing the compatible Xbox Series build");
     println!("(the one with MicrosoftGame.config in it):");
     read_game_dir()
 }

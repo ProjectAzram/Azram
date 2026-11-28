@@ -10,7 +10,7 @@
 # AZRAM_STATE_DIR = '/home/user/.local/share/azram/proton'
 
 [paths]
-# Your own dump of the title.     env: AZRAM_GAME_DIR
+# Compatible Xbox Series build supplied by the user.     env: AZRAM_GAME_DIR
 # Left unset, `azram run` asks for it once and writes it here.
 # game_dir = 'D:\azram-data\game'
 

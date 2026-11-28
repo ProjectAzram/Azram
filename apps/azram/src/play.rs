@@ -144,7 +144,7 @@ fn game_dir() -> Result<PathBuf> {
         return Ok(dir);
     }
     println!(
-        "Enter the folder of your copy of the game (the one with MicrosoftGame.config in it)."
+        "Enter the folder containing the compatible Xbox Series build (the one with MicrosoftGame.config in it)."
     );
     println!("You can drag the folder from File Explorer into this window, then press Enter:");
     crate::read_game_dir()

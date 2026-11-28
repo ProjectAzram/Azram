@@ -2,7 +2,7 @@
 
 Azram is an experimental Xbox Series compatibility runtime for Grand Theft Auto VI and, over time, other Xbox Series titles.
 
-It combines an Xbox-oriented executable loader, console API implementation, Direct3D 12 translation layer, shader compiler, GPU work scheduler, and Linux/Proton launch backend. Azram does not ship the game. The user supplies a legitimate installation, and all generated data remains outside the source repository.
+It combines an Xbox-oriented executable loader, console API implementation, Direct3D 12 translation layer, shader compiler, GPU work scheduler, and Linux/Proton launch backend. Azram does not ship, purchase, download, or provide the game executable or any build of it. The user supplies a compatible Xbox Series build and installation they already have access to. Azram is not a storefront or game distributor, and all generated data remains outside the source repository.
 
 > **Project status:** Linux support is under active development. The native Linux frontend and Proton orchestration compile, while full native in-process execution remains a Windows/Wine compatibility path. Do not treat Linux as feature-complete gameplay support.
 
@@ -54,7 +54,7 @@ A native Linux PE/Xbox loader is not yet implemented. Linux is therefore a platf
 - Vulkan-compatible GPU drivers.
 - VKD3D-Proton/DXVK compatible with the selected Proton build.
 - A native x64 `d3dcompiler_47.dll`.
-- A legally owned Xbox Series game installation.
+- A compatible Xbox Series build and installation the user already has access to. Azram does not obtain or distribute it.
 
 ### Windows
 
