@@ -1,0 +1,45 @@
+# Copy to `azram.toml` (git-ignored) and point it at YOUR files.
+# Every path must be OUTSIDE the repository; the tools refuse otherwise.
+# Environment variables (shown below) take precedence over this file.
+# AZRAM_CONFIG selects a different config file.
+
+[paths]
+# Your own dump of the title.     env: AZRAM_GAME_DIR
+# Left unset, `azram run` asks for it once and writes it here.
+# game_dir = 'D:\azram-data\game'
+
+# Derived data. Default: %LOCALAPPDATA%\azram\cache.   env: AZRAM_CACHE_DIR
+# cache_dir = 'D:\azram-data\cache'
+
+# What titles save (persistent local storage), kept apart from the cache.
+# Default: %LOCALAPPDATA%\azram\data.   env: AZRAM_DATA_DIR
+# data_dir = 'D:\azram-data\data'
+
+# Other Xbox Series titles used to test platform-level code.
+# env: AZRAM_TEST_TITLES (separated by ';')
+test_titles = []
+
+# The executable selects the measured profiles automatically, including in Wine.
+# Precedence: explicit environment > these settings > selected profiles.
+# See the effective values with `azram config --graphics` (no game needed).
+[graphics]
+# Omit profiles for automatic selection. [] or ["none"] disables profiles;
+# individual settings below still apply. Named profiles also include base.
+# profiles = ["base"]
+
+# Leave a setting commented to use its profile value. false explicitly turns it off.
+# async_submit = true          # AZRAM_ASYNC_SUBMIT
+# async_present = true         # AZRAM_ASYNC_PRESENT
+# queue2 = 1                   # AZRAM_QUEUE2: 0..3, copy-queue bit mask
+# indirect_window = true       # AZRAM_INDIRECT_WINDOW
+# copy_plain = true            # AZRAM_COPY_PLAIN
+# join_parts = true            # AZRAM_JOIN_PARTS
+# back_own_view = true         # AZRAM_BACK_OWN_VIEW
+# indirect_gather = true       # AZRAM_INDIRECT_GATHER
+# card_rehash_runs = true      # AZRAM_CARD_REHASH_RUNS
+
+# These experimental settings are NOT enabled automatically.
+# card_windows_mb = 0          # AZRAM_CARD_WINDOWS_MB: limit in MiB, 0 disables
+# window_upload = false        # AZRAM_WINDOW_UPLOAD
+# texture_room_percent = 90    # AZRAM_TEXTURE_ROOM_PERCENT: 50..97
+# texture_stage_mb = 512       # AZRAM_TEXTURE_STAGE_MB: MiB of textures staged a frame, 64..4096
