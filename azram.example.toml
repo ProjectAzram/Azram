@@ -3,6 +3,12 @@
 # Environment variables (shown below) take precedence over this file.
 # AZRAM_CONFIG selects a different config file.
 
+# Linux compatibility backend (ignored on Windows).
+# AZRAM_PROTON_DIR = '/home/user/.steam/steam/steamapps/common/Proton 11.0'
+# AZRAM_D3DCOMPILER47 = '/home/user/windows-sdk/x64/d3dcompiler_47.dll'
+# AZRAM_VKD3D_DIR = '/home/user/vkd3d-proton/x64'
+# AZRAM_STATE_DIR = '/home/user/.local/share/azram/proton'
+
 [paths]
 # Your own dump of the title.     env: AZRAM_GAME_DIR
 # Left unset, `azram run` asks for it once and writes it here.

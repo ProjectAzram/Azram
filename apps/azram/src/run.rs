@@ -523,5 +523,7 @@ mod tests {
 
 #[cfg(not(windows))]
 pub fn run(_: &Path, _: Unimplemented, _: bool, _: bool, _: Console) -> Result<()> {
-    anyhow::bail!("running titles requires Windows")
+    anyhow::bail!(
+        "use `azram run --execute`; Linux launches the Proton backend automatically"
+    )
 }

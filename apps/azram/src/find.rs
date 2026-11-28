@@ -121,25 +121,45 @@ fn root(dir: PathBuf, depth: usize, suffix: Option<&'static str>) -> Root {
 /// What each search thread walks, in order. A drive's top level comes before
 /// its second level, so a game folder there is found early.
 fn roots() -> Vec<Vec<Root>> {
-    let mut roots: Vec<Vec<Root>> = (b'C'..=b'Z')
-        .map(|letter| {
-            let drive = PathBuf::from(format!("{}:\\", letter as char));
-            vec![
-                root(drive.join("XboxGames"), 1, Some("Content")),
-                root(drive.clone(), 1, None),
-                root(drive, 2, None),
-            ]
-        })
-        .collect();
-    if let Some(home) = std::env::var_os("USERPROFILE").map(PathBuf::from) {
-        roots.push(vec![
-            root(home.join("Downloads"), 1, None),
-            root(home.join("Desktop"), 1, None),
-        ]);
+    #[cfg(not(windows))]
+    {
+        let mut roots = Vec::<Vec<Root>>::new();
+        if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
+            roots.push(vec![
+                root(home.join("Games"), 2, None),
+                root(home.join(".local/share/Steam/steamapps/common"), 2, None),
+                root(home.join(".var/app/com.valvesoftware.Steam/data/Steam/steamapps/common"), 2, None),
+                root(home.join("Downloads"), 1, None),
+                root(home.join("Desktop"), 1, None),
+            ]);
+        }
+        if let Some(xdg) = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from) {
+            roots.push(vec![root(xdg.join("Steam/steamapps/common"), 2, None)]);
+        }
+        return roots;
     }
-    roots
-}
 
+    #[cfg(windows)]
+    {
+        let mut roots: Vec<Vec<Root>> = (b'C'..=b'Z')
+            .map(|letter| {
+                let drive = PathBuf::from(format!("{}:\\", letter as char));
+                vec![
+                    root(drive.join("XboxGames"), 1, Some("Content")),
+                    root(drive.clone(), 1, None),
+                    root(drive, 2, None),
+                ]
+            })
+            .collect();
+        if let Some(home) = std::env::var_os("USERPROFILE").map(PathBuf::from) {
+            roots.push(vec![
+                root(home.join("Downloads"), 1, None),
+                root(home.join("Desktop"), 1, None),
+            ]);
+        }
+        roots
+    }
+}
 struct Search<F> {
     title_id: u32,
     deadline: Instant,

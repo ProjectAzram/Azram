@@ -7,7 +7,7 @@ mod census;
 mod find;
 mod graphics;
 mod inspect;
-mod play;
+mod platform;
 mod run;
 mod shader;
 #[cfg(windows)]
@@ -135,6 +135,26 @@ enum Command {
         /// The console model the title sees (device type, memory).
         #[arg(long, value_enum, default_value_t = Console::SeriesX)]
         console: Console,
+        /// Linux: Proton installation used by the compatibility backend.
+        #[cfg(not(windows))]
+        #[arg(long)]
+        proton: Option<PathBuf>,
+        /// Linux: native 64-bit d3dcompiler_47.dll.
+        #[cfg(not(windows))]
+        #[arg(long)]
+        compiler: Option<PathBuf>,
+        /// Linux: optional VKD3D-Proton x64 DLL directory.
+        #[cfg(not(windows))]
+        #[arg(long)]
+        vkd3d_dir: Option<PathBuf>,
+        /// Linux: prefix, cache and save state directory.
+        #[cfg(not(windows))]
+        #[arg(long)]
+        state_dir: Option<PathBuf>,
+        /// Linux: bind imports and stop before starting title code.
+        #[cfg(not(windows))]
+        #[arg(long)]
+        bind_only: bool,
         /// Arguments for the title, after `--` (it reads the whole command
         /// line; a title that relaunches itself passes some).
         #[arg(last = true)]
@@ -172,6 +192,7 @@ fn main() -> Result<()> {
     }
     let Some(command) = Cli::parse().command else {
         if std::io::stdin().is_terminal() {
+            #[cfg(windows)]
             play::run();
         }
         // A script or a launcher has nobody to answer the questions or watch
@@ -235,12 +256,42 @@ fn main() -> Result<()> {
             execute,
             console,
             title_args: _,
+            #[cfg(not(windows))]
+            proton,
+            #[cfg(not(windows))]
+            compiler,
+            #[cfg(not(windows))]
+            vkd3d_dir,
+            #[cfg(not(windows))]
+            state_dir,
+            #[cfg(not(windows))]
+            bind_only,
         } => {
             let exe = match exe {
                 Some(exe) => exe,
                 None => default_exe()?,
             };
-            run::run(&exe, unimplemented, strict, execute, console)
+            #[cfg(windows)]
+            {
+                let _ = (unimplemented, strict, execute, console);
+                return run::run(&exe, unimplemented, strict, execute, console);
+            }
+            #[cfg(not(windows))]
+            {
+                let cfg = azram_core::Config::load()?;
+                let game_dir = cfg.require_game_dir()?.to_owned();
+                let spec = platform::LinuxLaunch {
+                    game_dir,
+                    exe,
+                    proton_dir: proton,
+                    compiler,
+                    vkd3d_dir,
+                    state_dir,
+                    bind_only: bind_only || !execute,
+                };
+                let _ = (unimplemented, strict, console);
+                return platform::launch_linux(spec);
+            }
         }
         Command::Config { game_dir, graphics } => {
             if graphics {

@@ -8,6 +8,7 @@
 pub mod config;
 pub mod graphics;
 pub mod logging;
+pub mod optimizer;
 pub mod policy;
 
 pub use config::Config;

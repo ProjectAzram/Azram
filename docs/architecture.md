@@ -21,6 +21,13 @@
                                          azram-shader ◄─► cache_dir
 ```
 
+## Platform backends
+
+Windows executes the compatibility runtime inside the native Windows process.
+Linux currently starts the Windows-compatible runtime in a dedicated Proton/Wine prefix and uses VKD3D/DXGI for the host graphics stack. Native Linux PE loading is planned, not implemented.
+
+See [Linux architecture](architecture-linux.md) and [Linux port plan](linux-port.md).
+
 Shaders are translated when the title creates a pipeline, from the bytes it
 passes, wherever it loaded them from (executable, archive, memory).
 Converting them ahead of time from files is only a warm-up.

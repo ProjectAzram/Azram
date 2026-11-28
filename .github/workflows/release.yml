@@ -32,7 +32,7 @@ env:
 jobs:
   # Runs the workspace's build scripts and proc macros, so it has a read-only token, and
   # checkout does not leave that token in .git/config.
-  build:
+  build-windows:
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' &&
@@ -113,9 +113,33 @@ jobs:
           path: azram-windows-x64.zip
           retention-days: 7
 
+  build-linux:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Build Linux frontend
+        run: cargo build --release --locked --target x86_64-unknown-linux-gnu -p azram
+      - name: Package Linux frontend
+        run: |
+          mkdir -p azram-linux-x64/scripts
+          cp target/x86_64-unknown-linux-gnu/release/azram azram-linux-x64/azram
+          cp scripts/run-gta6-linux.sh azram-linux-x64/scripts/run-gta6-linux.sh
+          cp azram.example.toml LICENSE azram-linux-x64/
+          chmod 0755 azram-linux-x64/azram azram-linux-x64/scripts/run-gta6-linux.sh
+          tar -C azram-linux-x64 -czf azram-linux-x64.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azram-linux-x64
+          path: azram-linux-x64.tar.gz
+          retention-days: 7
+
   # The only job with a write token. It runs nothing from the repository: no checkout.
   publish:
-    needs: build
+    needs: build-windows
     if: github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -123,8 +147,8 @@ jobs:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
-      N: ${{ needs.build.outputs.number }}
-      SHA: ${{ needs.build.outputs.sha }}
+      N: ${{ needs.build-windows.outputs.number }}
+      SHA: ${{ needs.build-windows.outputs.sha }}
     steps:
       - uses: actions/download-artifact@v4
         with:
