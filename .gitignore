@@ -82,3 +82,6 @@ Thumbs.db
 
 # Your own changes to the GPU profiles (gpu-profiles.json).
 gpu-profiles.local.json
+
+# Local implementation backlog (never committed).
+/pendientes.md
